@@ -2,8 +2,6 @@
 
 Documentação ilustrada de um protótipo de atendimento telefônico para ajudar clientes a localizar médicos de uma rede fictícia por região e especialidade no estado de São Paulo.
 
-> **Status do projeto:** em andamento. O projeto ainda não foi finalizado. A consulta ao diretório por Lambda, as regras da fila preferencial, a análise de sentimentos e os testes ponta a ponta ainda precisam ser concluídos e validados.
-
 > **Aviso:** a base de conhecimento armazenada no S3 foi criada com dados fictícios para demonstração: nomes, endereços, CEPs e telefones não representam profissionais ou uma rede credenciada real. Não use esses dados para atendimento ou contato.
 
 ## Demonstração do frontend
