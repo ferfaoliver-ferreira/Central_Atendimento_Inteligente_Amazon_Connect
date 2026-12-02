@@ -395,13 +395,6 @@ Teste entradas que não correspondem a uma intenção, valores inválidos e soli
 
 *Figura 70 — Tela inicial da interface web de atendimento.*
 
-### 13. Exemplo de registro de atendimento
-
-A imagem final é um exemplo de relatório ou registro de atendimento. Use dados fictícios e remova informações pessoais antes de compartilhar capturas. O documento ilustrado não comprova integração automática nem deve ser preenchido com dados reais de pacientes neste repositório.
-
-![Exemplo de relatório de atendimento.](docs/images/73-exemplo-relatorio-atendimento.png)
-
-*Figura 71 — Exemplo de formulário/registro de atendimento para demonstração, com dados fictícios.*
 ## Estrutura do repositório
 
 ```text
