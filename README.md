@@ -390,13 +390,10 @@ Teste entradas que não correspondem a uma intenção, valores inválidos e soli
 
 *Figura 69 — Simulação de entradas não reconhecidas e retorno de fallback.*
 
-![Arquivos do protótipo frontend.](docs/images/71-prototipo-frontend-arquivos.png)
-
-*Figura 70 — Arquivos da aplicação web demonstrativa.*
 
 ![Página inicial do frontend.](docs/images/72-prototipo-frontend-home.png)
 
-*Figura 71 — Tela inicial da interface web de atendimento.*
+*Figura 70 — Tela inicial da interface web de atendimento.*
 
 ### 13. Exemplo de registro de atendimento
 
@@ -404,7 +401,7 @@ A imagem final é um exemplo de relatório ou registro de atendimento. Use dados
 
 ![Exemplo de relatório de atendimento.](docs/images/73-exemplo-relatorio-atendimento.png)
 
-*Figura 72 — Exemplo de formulário/registro de atendimento para demonstração, com dados fictícios.*
+*Figura 71 — Exemplo de formulário/registro de atendimento para demonstração, com dados fictícios.*
 ## Estrutura do repositório
 
 ```text
