@@ -12,6 +12,7 @@ O projeto também conta com uma interface web demonstrativa para apresentar a ex
 
 A interface é um protótipo visual. A disponibilidade do site não comprova, por si só, integração em tempo real com Amazon Connect, Lex, Lambda ou dados de produção.
 
+## Vídeo no Youtube que mostra o Amazon Connect por dentro e esse projeto rodando: https://youtu.be/l8bJR69e3bM
 ## Como funciona a experiência
 
 1. O cliente inicia uma chamada no Amazon Connect.
