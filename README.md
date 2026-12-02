@@ -6,6 +6,14 @@ Documentação ilustrada de um protótipo de atendimento telefônico para ajudar
 
 > **Aviso:** a base de conhecimento armazenada no S3 foi criada com dados fictícios para demonstração: nomes, endereços, CEPs e telefones não representam profissionais ou uma rede credenciada real. Não use esses dados para atendimento ou contato.
 
+## Demonstração do frontend
+
+O projeto também conta com uma interface web demonstrativa para apresentar a experiência de atendimento e a busca na rede fictícia:
+
+- [Abrir o frontend do projeto](https://projeto-amcon-plan.vercel.app/)
+
+A interface é um protótipo visual. A disponibilidade do site não comprova, por si só, integração em tempo real com Amazon Connect, Lex, Lambda ou dados de produção.
+
 ## Como funciona a experiência
 
 1. O cliente inicia uma chamada no Amazon Connect.
@@ -15,7 +23,6 @@ Documentação ilustrada de um protótipo de atendimento telefônico para ajudar
 5. O fluxo pode informar os dados ou encaminhar o cliente para uma fila de atendimento humano.
 
 As capturas registram telas de configuração do bot, do fluxo do Connect, de filas e do S3. Identificadores de conta, nomes de recursos e dados de usuário foram ocultados nas imagens destinadas a este repositório. As capturas documentam etapas de configuração; valide a integração em execução na sua conta AWS.
-
 ## IA com foco em um atendimento mais humanizado
 
 O objetivo do projeto é usar IA para tornar o atendimento mais simples e acolhedor, sem deixar de oferecer acesso a uma pessoa quando a situação pedir conversa ou apoio humano.
@@ -191,6 +198,213 @@ Percorra cada ramo do fluxo: busca por região e especialidade, ausência de res
 
 *Figura 25 — Intenção de atendimento humano e exemplos de enunciados.*
 
+### 9. Refinar a conversa e testar as intenções no Lex
+
+As capturas seguintes mostram a edição de prompts, mensagens e etapas da conversa. Revise a ordem das perguntas, a confirmação dos dados reconhecidos e as respostas para sucesso, ausência de resultados e erro. Use o simulador para repetir frases em linguagem natural; os testes ilustram o comportamento no console e não substituem testes de ponta a ponta com uma chamada real.
+
+![Configuração da intenção de busca no Lex.](docs/images/27-lex-configuracao-intencao.png)
+
+*Figura 26 — Campos da intenção de busca, com slots e respostas associados.*
+
+![Fluxo da conversa no Lex.](docs/images/28-lex-fluxo-conversa.png)
+
+*Figura 27 — Etapas da conversa e condições configuradas para a intenção.*
+
+![Prompts e respostas do bot.](docs/images/29-lex-prompts-e-respostas.png)
+
+*Figura 28 — Mensagens usadas para coletar e confirmar informações durante a interação.*
+
+![Editor da intenção no Lex.](docs/images/30-lex-editor-intencao.png)
+
+*Figura 29 — Edição visual da intenção e seus parâmetros.*
+
+![Teste de busca de médicos no Lex.](docs/images/31-lex-teste-busca-medicos.png)
+
+*Figura 30 — Simulação de uma solicitação de busca no painel de teste.*
+
+![Teste da intenção de busca de médicos.](docs/images/32-lex-teste-intencao-medicos.png)
+
+*Figura 31 — Resultado de uma execução de teste da intenção.*
+
+![Configuração complementar da intenção no Lex.](docs/images/33-lex-configuracao-intencao.png)
+
+*Figura 32 — Parâmetros e respostas complementares da intenção.*
+
+![Resultado de teste do bot.](docs/images/34-lex-resultado-teste.png)
+
+*Figura 33 — Retorno apresentado pelo simulador após uma frase de teste.*
+
+![Conversa de teste no Lex.](docs/images/35-lex-teste-conversa.png)
+
+*Figura 34 — Histórico da conversa simulada e validação dos dados coletados.*
+
+### 10. Revisar a base JSON e o objeto no S3
+
+As telas abaixo registram uma inspeção do arquivo JSON e do objeto armazenado no S3. Mantenha os identificadores de região e especialidade consistentes entre base e bot. O conteúdo mostrado é demonstrativo e fictício.
+
+![Estrutura da base JSON de médicos.](docs/images/36-json-base-medicos.png)
+
+*Figura 35 — Estrutura do arquivo JSON usada como diretório de demonstração.*
+
+![Registros de médicos no arquivo JSON.](docs/images/37-json-registros-medicos.png)
+
+*Figura 36 — Trecho dos registros fictícios e seus campos.*
+
+![Upload do JSON para o S3.](docs/images/38-json-upload-s3.png)
+
+*Figura 37 — Envio do arquivo de base ao armazenamento S3.*
+
+![Objeto da base no S3.](docs/images/39-s3-objeto-base.png)
+
+*Figura 38 — Objeto JSON visível no bucket de demonstração.*
+
+### 11. Atualizar o fluxo e conferir as configurações do Connect
+
+As capturas registram versões do fluxo de atendimento, configurações de contato e roteamento, filas, horários e perfil de agente. Use-as como referência visual; nomes e detalhes podem variar por conta e região. A presença de configurações no console não comprova, isoladamente, que o fluxo foi publicado ou testado com sucesso.
+
+![Fluxo atualizado do Connect.](docs/images/40-connect-fluxo-atendimento-atualizado.png)
+
+*Figura 39 — Fluxo atualizado com blocos de atendimento e ramificações.*
+
+![Visão geral do fluxo no Connect.](docs/images/41-connect-fluxo-atendimento-visao-geral.png)
+
+*Figura 40 — Visão ampliada do desenho do fluxo.*
+
+![Métricas de contatos no Connect.](docs/images/42-connect-metricas-contatos.png)
+
+*Figura 41 — Painel de métricas de contatos disponível no console.*
+
+![Configuração de contato no Connect.](docs/images/43-connect-configuracao-contato.png)
+
+*Figura 42 — Parâmetros de configuração de contato e experiência do cliente.*
+
+![Regras de roteamento no Connect.](docs/images/44-connect-regras-roteamento.png)
+
+*Figura 43 — Regras de roteamento consultadas para direcionar contatos.*
+
+![Configuração de fila no Connect.](docs/images/45-connect-configuracao-fila.png)
+
+*Figura 44 — Opções de fila e tratamento de contatos.*
+
+![Configurações complementares de contato.](docs/images/46-connect-configuracao-contato.png)
+
+*Figura 45 — Parâmetros adicionais da experiência de contato.*
+
+![Análise de contatos no Connect.](docs/images/47-connect-analise-contatos.png)
+
+*Figura 46 — Área de análise e acompanhamento dos contatos.*
+
+![Lista de contatos no Connect.](docs/images/48-connect-contatos.png)
+
+*Figura 47 — Lista de contatos registrada no ambiente demonstrativo.*
+
+![Histórico de contatos.](docs/images/49-connect-historico-contatos.png)
+
+*Figura 48 — Histórico consultável de contatos.*
+
+![Configuração do fluxo de voz.](docs/images/50-connect-fluxo-voz-config.png)
+
+*Figura 49 — Configurações do fluxo de voz e seus blocos.*
+
+![Associação do Lex ao fluxo de voz.](docs/images/51-connect-fluxo-voz-lex.png)
+
+*Figura 50 — Etapa de integração do bot Lex ao fluxo.*
+
+![Configuração de voz no Connect.](docs/images/52-connect-config-voz.png)
+
+*Figura 51 — Opções de voz e prompts da experiência telefônica.*
+
+![Configuração de fila para transferência.](docs/images/53-connect-config-fila-transferencia.png)
+
+*Figura 52 — Destino de fila configurado para encaminhamento.*
+
+![Filas configuradas no Connect.](docs/images/54-connect-filas-configuradas.png)
+
+*Figura 53 — Visão das filas criadas no ambiente.*
+
+![Perfil de roteamento.](docs/images/55-connect-perfil-roteamento.png)
+
+*Figura 54 — Perfil de roteamento e associação com filas.*
+
+![Regras do perfil de roteamento.](docs/images/56-connect-perfil-roteamento-regras.png)
+
+*Figura 55 — Regras e prioridades aplicadas ao perfil.*
+
+![Filas vinculadas ao perfil de roteamento.](docs/images/57-connect-perfil-roteamento-filas.png)
+
+*Figura 56 — Filas vinculadas ao perfil de roteamento.*
+
+![Horário de operação no Connect.](docs/images/58-connect-horario-operacao.png)
+
+*Figura 57 — Horário de funcionamento configurado para a operação.*
+
+![Configurações de roteamento.](docs/images/59-connect-configuracoes-roteamento.png)
+
+*Figura 58 — Opções gerais usadas no roteamento de contatos.*
+
+![Horário associado ao roteamento.](docs/images/60-connect-horario-roteamento.png)
+
+*Figura 59 — Associação de horário e regras de roteamento.*
+
+![Perfil de agente no Connect.](docs/images/61-connect-perfil-agente.png)
+
+*Figura 60 — Perfil de agente e parâmetros associados.*
+
+![Histórico adicional de contatos.](docs/images/62-connect-historico-contatos.png)
+
+*Figura 61 — Consulta de histórico no console do Connect.*
+
+![Agentes e equipes.](docs/images/63-connect-agentes-equipes.png)
+
+*Figura 62 — Visão de agentes e equipes no ambiente.*
+
+![Gerenciamento de agentes.](docs/images/64-connect-agentes-gerenciamento.png)
+
+*Figura 63 — Área de gerenciamento dos agentes.*
+
+![Detalhes do perfil do agente.](docs/images/65-connect-perfil-agente-detalhes.png)
+
+*Figura 64 — Detalhes do perfil e das permissões do agente.*
+
+![Métricas de desempenho no Connect.](docs/images/66-connect-metricas-desempenho.png)
+
+*Figura 65 — Painel de desempenho operacional.*
+
+![Desempenho da equipe.](docs/images/67-connect-metricas-desempenho-equipe.png)
+
+*Figura 66 — Indicadores de desempenho apresentados por equipe.*
+
+![Desempenho do agente.](docs/images/68-connect-metricas-desempenho-agente.png)
+
+*Figura 67 — Indicadores de desempenho apresentados por agente.*
+
+![Lista de filas de atendimento.](docs/images/69-connect-lista-filas.png)
+
+*Figura 68 — Lista de filas disponíveis no Connect.*
+
+### 12. Tratar fallback e apresentar o frontend
+
+Teste entradas que não correspondem a uma intenção, valores inválidos e solicitações que precisem de apoio humano. A tela abaixo mostra uma validação de fallback no Lex. As últimas capturas apresentam os arquivos do protótipo web e sua página inicial; a versão publicada está disponível no link de demonstração no início deste README.
+
+![Teste de fallback e erros no Lex.](docs/images/70-lex-teste-fallback-e-erros.png)
+
+*Figura 69 — Simulação de entradas não reconhecidas e retorno de fallback.*
+
+![Arquivos do protótipo frontend.](docs/images/71-prototipo-frontend-arquivos.png)
+
+*Figura 70 — Arquivos da aplicação web demonstrativa.*
+
+![Página inicial do frontend.](docs/images/72-prototipo-frontend-home.png)
+
+*Figura 71 — Tela inicial da interface web de atendimento.*
+
+### 13. Exemplo de registro de atendimento
+
+A imagem final é um exemplo de relatório ou registro de atendimento. Use dados fictícios e remova informações pessoais antes de compartilhar capturas. O documento ilustrado não comprova integração automática nem deve ser preenchido com dados reais de pacientes neste repositório.
+
+![Exemplo de relatório de atendimento.](docs/images/73-exemplo-relatorio-atendimento.png)
+
+*Figura 72 — Exemplo de formulário/registro de atendimento para demonstração, com dados fictícios.*
 ## Estrutura do repositório
 
 ```text
@@ -211,3 +425,8 @@ Percorra cada ramo do fluxo: busca por região e especialidade, ausência de res
 - A Knowledge Base do Amazon Connect/Bedrock é voltada à recuperação de conteúdo e respostas generativas. Para localizar registros estruturados de forma determinística, use uma consulta apropriada aos campos normalizados.
 - As telas podem variar conforme a versão do console AWS e a região da conta.
 - Antes de qualquer uso real, substitua os dados fictícios por informações autorizadas e confirme credenciamento, contatos e endereços com a fonte oficial.
+
+
+
+
+
